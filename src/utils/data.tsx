@@ -1,3 +1,12 @@
+export function timeFormat(unixTime: number) {
+  const date = new Date(unixTime * 1000);
+  return date.toLocaleDateString('en-US', {
+    day: '2-digit',
+    month: 'long',
+    year: 'numeric',
+  });
+}
+
 export const news = [
   {
     id: 1,

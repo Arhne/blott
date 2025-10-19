@@ -9,9 +9,9 @@ export const marketNewsApi = createApi({
   baseQuery: baseQuery,
   tagTypes: ['News'],
   endpoints: builder => ({
-    getCompanyNews: builder.query<ApiResponse<INews[]>, void>({
+    getMarketNews: builder.query<INews[], void>({
       query: () => ({
-        url: `api/v1/company-news?${generateQueryString({ symbol: 'AAPL', from: '2025-05-15', to: '2025-06-20', token: API_KEY })}`,
+        url: `api/v1/news?${generateQueryString({ category: 'general', token: API_KEY })}`,
         method: 'GET',
       }),
       providesTags: ['News'],
@@ -20,5 +20,5 @@ export const marketNewsApi = createApi({
 });
 
 export const {
-  useGetCompanyNewsQuery,
+  useGetMarketNewsQuery,
 } = marketNewsApi;
